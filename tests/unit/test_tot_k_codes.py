@@ -125,7 +125,7 @@ class TestTotKCodes:
         """
         K - An K code ON overrides measurements until an OFF code.
         AR - When no K code is turned on, use the AR code.
-        I - If AR is absent and no K code is turned on, flushing is on when I > 0.25 MPa.
+        I - If AR is absent and no K code is turned on, flushing is on when I > 0.1 MPa.
 
         """
         # Header
@@ -218,7 +218,7 @@ class TestTotKCodes:
             "AR=1,AP=1,AQ=1",
             "AR=0,AP=0,AQ=0",
             "I=1,R=40,AP=1",
-            "I=0.250,R=35,AP=0",
+            "I=0.1,R=35,AP=0",
             f"K={on_code}",
             "AR=0,AP=0,AQ=0",
         ]
