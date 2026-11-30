@@ -2,10 +2,11 @@
 
 Version 0.0.15
 
-_2026-11-26_
+_2026-11-30_
 
 - Keep flushing, hammering and increased rotation enabled by K codes until they are turned OFF by k codes.
 - Interpret increased rotation codes in remarks as well as the primary comment code.
+- Change flushing limit back to 0.1 from 0.25.
 
 Version 0.0.14
 
