@@ -685,13 +685,24 @@ class TestParse:
 
         for row in method.method_data:
             if row.depth in data_rows:
-                for key in data_rows[row.depth]:
-                    assert getattr(row, key) == pytest.approx(
-                        data_rows[row.depth][key], rel=Decimal(1e-3)), f"{key} {getattr(row, key)} != {data_rows[row.depth][key]}"
+                for key, expected in data_rows[row.depth].items():
+                    actual = getattr(row, key)
+                    if expected is None or isinstance(expected, (str, bool)):
+                        assert actual == expected, f"{key} {actual} != {expected}"
+                    else:
+                        assert actual == pytest.approx(
+                            expected, rel=Decimal(1e-3)), f"{key} {actual} != {expected}"
 
 
 def test_parse_file_with_text_in_K_code():
-    file_name = "tests/data/tot-test-9.TOT"
+    file_name = "tests/data/tot-test-9.tot"
+    with open(file_name, "r", encoding="utf-8") as file:
+        [method] = Parser().parse(file)
+
+    assert method
+
+def test_parse_file_with_empty_data():
+    file_name = "tests/data/tot-test-empty-data.tot"
     with open(file_name, "r", encoding="utf-8") as file:
         [method] = Parser().parse(file)
 
