@@ -713,7 +713,7 @@ def test_parse_file_with_empty_data():
 def test_parse_invalid_data_value_reports_field_and_line_number():
     with open("tests/data/tot-test-empty-data.tot", "r", encoding="utf-8") as file:
         lines = file.read().splitlines(keepends=True)
-    lines[197] = lines[197].replace("I= ,", "I=abc,")
+    lines[18] = lines[18].replace("I= ,", "I=abc,")
 
-    with pytest.raises(ValueError, match=r"Invalid value 'abc' for field 'I' on line 198"):
+    with pytest.raises(ValueError, match=r"Invalid value 'abc' for field 'I' on line 19"):
         Parser().parse(io.StringIO("".join(lines)))
