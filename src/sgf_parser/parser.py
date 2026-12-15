@@ -131,7 +131,8 @@ class Parser:
         line = line.rstrip(",")
         result: dict[str, Any] = {}
         for k, v in (i.split("=", 1) if "=" in i else [i[0], i[1:]] for i in re.split(_RE_FIELD_SEP, line) if i):
-            if not v:
+            if not v or not v.strip():
+                # Empty or whitespace-only values are treated as missing
                 continue
             if k in result:
                 result[k] += f", {v}"
