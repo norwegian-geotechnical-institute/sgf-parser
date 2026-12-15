@@ -1,5 +1,13 @@
 # NGI Python SGF Parser Package
 
+Version 0.0.16
+
+_2026-12-15_
+
+- Skip fields with whitespace-only values, like empty values.
+- Invalid field values now raise `ValueError` (was pydantic `ValidationError`, which is a `ValueError` subclass) 
+  with the field, value and line number.
+
 Version 0.0.15
 
 _2026-11-30_
