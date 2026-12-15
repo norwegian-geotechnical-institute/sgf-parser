@@ -13,6 +13,5 @@ class TestFileErrors:
         ],
     )
     def test_error_handling_malformed_files(self, file_name, expected_exception):
-        with open(file_name, "r") as file:
-            with pytest.raises(expected_exception):
-                Parser().parse(file)
+        with open(file_name, "r") as file, pytest.raises(expected_exception):
+            Parser().parse(file)

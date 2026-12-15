@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from sgf_parser.models import MethodData, MethodType, Method
+from sgf_parser.models import Method, MethodData, MethodType
 
 
 class MethodSVTData(MethodData):

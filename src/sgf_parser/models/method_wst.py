@@ -1,9 +1,9 @@
 from decimal import Decimal
-from typing import Literal, Any
+from typing import Any, Literal
 
-from pydantic import Field, model_validator, AliasChoices
+from pydantic import AliasChoices, Field, model_validator
 
-from sgf_parser.models import MethodData, Method, MethodType
+from sgf_parser.models import Method, MethodData, MethodType
 from sgf_parser.models.types import Operation
 
 

@@ -1,12 +1,12 @@
 import copy
 import re
-from typing import TextIO, Any
+from typing import Any, TextIO
 
 from pydantic import ValidationError
 
-from sgf_parser.models.method import Method, MethodData
 from sgf_parser import models
 from sgf_parser.models import ParseState
+from sgf_parser.models.method import Method, MethodData
 
 # Fields are generally separated by "," and contain a single "="
 # separating the key from the value. However, some fields have values

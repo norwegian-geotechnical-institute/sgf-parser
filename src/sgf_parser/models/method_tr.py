@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from sgf_parser.models import MethodType, MethodData, Method
+from sgf_parser.models import Method, MethodData, MethodType
 
 
 class MethodTRData(MethodData):

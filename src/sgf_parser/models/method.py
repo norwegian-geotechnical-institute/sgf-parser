@@ -4,11 +4,10 @@ from datetime import datetime, time
 from decimal import Decimal
 from typing import Any
 
-from pydantic import BaseModel, Field, AliasChoices, model_validator, computed_field
+from pydantic import AliasChoices, BaseModel, Field, computed_field, model_validator
 
 from sgf_parser.datetime_parser import convert_str_to_datetime, convert_str_to_time
 from sgf_parser.models import MethodType
-
 
 _MINUS_SIGN_TRANSLATION = str.maketrans(
     {
@@ -405,7 +404,7 @@ class Method(BaseModel):
     serial_number: str | None = Field(None, alias="HC")
 
     # "HO": "predrilling_depth",
-    predrilling_depth: Decimal = Field(Decimal("0"), alias="HO")
+    predrilling_depth: Decimal = Field(Decimal(0), alias="HO")
 
     # "HQ": "conducted_by",
     conducted_by: str | None = Field(None, alias="HQ")

@@ -1,10 +1,10 @@
 from decimal import Decimal
-from typing import Literal, Any
+from typing import Any, Literal
 
-from pydantic import computed_field, Field, model_validator, AliasChoices
+from pydantic import AliasChoices, Field, computed_field, model_validator
 
-from sgf_parser.models import MethodType, Method, MethodData
-from sgf_parser.models.types import SoundingClass, StopCode, CommentCode
+from sgf_parser.models import Method, MethodData, MethodType
+from sgf_parser.models.types import CommentCode, SoundingClass, StopCode
 
 
 class MethodSRSData(MethodData):
