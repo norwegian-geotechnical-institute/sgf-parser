@@ -7,7 +7,7 @@ from typing import Any
 from pydantic import AliasChoices, BaseModel, Field, computed_field, model_validator
 
 from sgf_parser.datetime_parser import convert_str_to_datetime, convert_str_to_time
-from sgf_parser.models import MethodType
+from sgf_parser.models.method_type import MethodType
 
 _MINUS_SIGN_TRANSLATION = str.maketrans(
     {
@@ -81,30 +81,29 @@ class MethodData(BaseModel, abc.ABC):
         But there are string variants of the codes that we need to convert to integers.
         Sometimes we get more than one code on a data row, then we need to prioritize what code to keep.
         """
-        if isinstance(data, dict):
-            if "K" in data and data["K"] is not None:
-                # We want to interpret K as a stop code (with integer value)
-                # sometimes K is a string with e.g. "SAND", in that case we move it to T
-                K_is_digit = any(char.isdigit() for char in data["K"])
+        if isinstance(data, dict) and "K" in data and data["K"] is not None:
+            # We want to interpret K as a stop code (with integer value)
+            # sometimes K is a string with e.g. "SAND", in that case we move it to T
+            K_is_digit = any(char.isdigit() for char in data["K"])
 
-                if not K_is_digit:
-                    # move it to T (remarks column)
-                    if "T" not in data:
-                        data["T"] = data["K"]
-                    else:
-                        data["T"] = f"{data['K']}, {data['T']}"
-
-                    del data["K"]
-
+            if not K_is_digit:
+                # move it to T (remarks column)
+                if "T" not in data:
+                    data["T"] = data["K"]
                 else:
-                    # we identify the most important stop code, and move the rest to T
-                    _code, _rest = cls._extract_comment_code(data)
-                    data["K"] = _code
-                    if _rest:
-                        if "T" not in data:
-                            data["T"] = _rest
-                        else:
-                            data["T"] = f"{_rest}, {data['T']}"
+                    data["T"] = f"{data['K']}, {data['T']}"
+
+                del data["K"]
+
+            else:
+                # we identify the most important stop code, and move the rest to T
+                _code, _rest = cls._extract_comment_code(data)
+                data["K"] = _code
+                if _rest:
+                    if "T" not in data:
+                        data["T"] = _rest
+                    else:
+                        data["T"] = f"{_rest}, {data['T']}"
 
         return data
 
@@ -199,7 +198,7 @@ class Method(BaseModel):
         Must be on the format "
         """
         if not remarks:
-            return tuple()
+            return ()
 
         result = re.findall(r"(?:^| )(\d\d)(?:,|$)", remarks)
         return tuple(int(r) for r in result)

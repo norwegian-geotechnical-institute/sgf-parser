@@ -3,7 +3,8 @@ from typing import Any, Literal
 
 from pydantic import AliasChoices, Field, computed_field, model_validator
 
-from sgf_parser.models import Method, MethodData, MethodType
+from sgf_parser.models.method import Method, MethodData
+from sgf_parser.models.method_type import MethodType
 from sgf_parser.models.types import CommentCode, SoundingClass, StopCode
 
 
@@ -80,16 +81,15 @@ class MethodSRS(Method):
     @model_validator(mode="before")
     @classmethod
     def set_sounding_class(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            if "HM" in data and data["HM"] is not None:
-                data["sounding_class"] = {
-                    "12": SoundingClass.JB1,
-                    "41": SoundingClass.JB2,
-                    "71": SoundingClass.JB2,
-                    "42": SoundingClass.JB3,
-                    "72": SoundingClass.JB3,
-                    "73": SoundingClass.JBTOT,
-                }[data["HM"]]
+        if isinstance(data, dict) and "HM" in data and data["HM"] is not None:
+            data["sounding_class"] = {
+                "12": SoundingClass.JB1,
+                "41": SoundingClass.JB2,
+                "71": SoundingClass.JB2,
+                "42": SoundingClass.JB3,
+                "72": SoundingClass.JB3,
+                "73": SoundingClass.JBTOT,
+            }[data["HM"]]
 
         return data
 

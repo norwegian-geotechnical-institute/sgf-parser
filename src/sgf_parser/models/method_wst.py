@@ -43,12 +43,11 @@ class MethodWST(Method):
     @model_validator(mode="before")
     @classmethod
     def set_operation(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            if "HM" in data and data["HM"] is not None:
-                data["operation"] = {
-                    "101": Operation.MANUAL,
-                    "2": Operation.MECHANICAL,
-                    "102": Operation.MECHANICAL,
-                }[data["HM"]]
+        if isinstance(data, dict) and "HM" in data and data["HM"] is not None:
+            data["operation"] = {
+                "101": Operation.MANUAL,
+                "2": Operation.MECHANICAL,
+                "102": Operation.MECHANICAL,
+            }[data["HM"]]
 
         return data

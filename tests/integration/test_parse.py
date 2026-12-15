@@ -96,7 +96,6 @@ class TestParse:
             ),
         ),
     )
-    # fmt: on
     def test_parse_cpt(
             self, file_name, encoding, number_of_data_rows, stop_code, depth_base, cone_area_ratio,
             cone_reference, conducted_at, data_rows
@@ -224,7 +223,6 @@ class TestParse:
 
         ),
     )
-    # fmt: on
     def test_parse_tot(
             self, file_name, number_of_data_rows, stop_code, depth_in_soil, depth_in_rock,
             bedrock_elevation, conducted_at, data_rows
@@ -272,7 +270,6 @@ class TestParse:
 ),
         ),
     )
-    # fmt: on
     def test_parse_rp(
             self, file_name, number_of_data_rows, stop_code, depth_top, depth_base, conducted_at, data_rows
     ):
@@ -391,7 +388,6 @@ class TestParse:
 ),
         ),
     )
-    # fmt: on
     def test_parse_srs(
             self, file_name, sounding_class, number_of_data_rows, stop_code, depth_top, depth_base, 
             depth_in_soil, depth_in_rock, bedrock_elevation, 
@@ -440,7 +436,6 @@ class TestParse:
 ),
          ),
     )
-    # fmt: on
     def test_parse_svt(
             self, file_name, number_of_data_rows, depth_top, depth_base,
             conducted_at, data_rows
@@ -493,7 +488,6 @@ class TestParse:
             ("tests/data/dt-test-4.dpt", 2, (496, 500)),
         ),
     )
-    # fmt: on
     def test_return_one_method_one_placeholder(
         self, file_name, number_of_methods: int, number_of_rows: tuple[int, ...]
     ):
@@ -533,7 +527,6 @@ class TestParse:
 ),
          ),
     )
-    # fmt: on
     def test_parse_wst(
             self, file_name, number_of_data_rows, depth_top, depth_base,
             conducted_at, data_rows
@@ -666,7 +659,6 @@ class TestParse:
 ),
         ),
     )
-    # fmt: on
     def test_parse_dp(
             self, file_name, number_of_data_rows, stop_code, predrilling_depth, depth_top, depth_base,
             conducted_at, data_rows
@@ -692,7 +684,7 @@ class TestParse:
                         assert actual == expected, f"{key} {actual} != {expected}"
                     else:
                         assert actual == pytest.approx(
-                            expected, rel=Decimal(1e-3)), f"{key} {actual} != {expected}"
+                            expected, rel=Decimal("1e-3")), f"{key} {actual} != {expected}"
 
 
 def test_parse_file_with_text_in_K_code():
