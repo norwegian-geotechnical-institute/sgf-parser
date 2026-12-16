@@ -39,4 +39,4 @@ class MethodRP(Method):
     method_type: Literal[MethodType.RP] = MethodType.RP
     method_data_type: type[MethodRPData] = MethodRPData
 
-    method_data: list[MethodRPData] = []
+    method_data: list[MethodRPData] = Field(default_factory=list)

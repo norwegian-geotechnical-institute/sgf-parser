@@ -38,7 +38,7 @@ class MethodWST(Method):
 
     operation: Operation = Operation.MECHANICAL
 
-    method_data: list[MethodWSTData] = []
+    method_data: list[MethodWSTData] = Field(default_factory=list)
 
     @model_validator(mode="before")
     @classmethod

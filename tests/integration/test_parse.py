@@ -709,3 +709,15 @@ def test_parse_invalid_data_value_reports_field_and_line_number():
 
     with pytest.raises(ValueError, match=r"Invalid value 'abc' for field 'I' on line 19"):
         Parser().parse(io.StringIO("".join(lines)))
+
+
+@pytest.mark.parametrize(
+    "content, message",
+    [
+        ("#\n#\n", "Data block found without a preceding header"),
+        ("#\n$\nHM=107A\n", "Header block found after a data block that had no header"),
+    ],
+)
+def test_parse_data_block_without_header_raises_value_error(content, message):
+    with pytest.raises(ValueError, match=message):
+        Parser().parse(io.StringIO(content))

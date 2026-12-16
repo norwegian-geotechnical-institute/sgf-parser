@@ -1,4 +1,5 @@
 from io import StringIO
+from typing import ClassVar
 
 import pytest
 
@@ -6,7 +7,7 @@ from sgf_parser import Parser
 
 
 class TestTotKCodes:
-    test_data = {
+    test_data: ClassVar[dict[str, str]] = {
         "D": "B=16.000",
         "AP_ON": "AP=1",
         "AP_OFF": "AP=0",

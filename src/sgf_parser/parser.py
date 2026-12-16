@@ -1,6 +1,6 @@
 import copy
 import re
-from typing import Any, TextIO
+from typing import Any, ClassVar, TextIO
 
 from pydantic import ValidationError
 
@@ -22,7 +22,7 @@ class Parser:
     A class to parse an SGF file
     """
 
-    method_code_class_mapping = {
+    method_code_class_mapping: ClassVar[dict[str, type[Method]]] = {
         "2": models.MethodWST,
         "07": models.MethodCPT,
         "10": models.MethodSLB,
@@ -91,8 +91,9 @@ class Parser:
                 elif _new_state == ParseState.DATA and _old_state == ParseState.DATA:
                     # Starting a new data block, while handling data. No new header,
                     # so use the previous method to create a new method of the same type
-                    if method:
-                        methods.append(method)
+                    if not method:
+                        raise ValueError("Data block found without a preceding header")
+                    methods.append(method)
                     method = copy.copy(method)
                     method.method_data = []
                 elif _new_state in (ParseState.HEADER, ParseState.METHOD) and _old_state == ParseState.DATA:
@@ -101,7 +102,7 @@ class Parser:
                     if method:
                         methods.append(method)
                     else:
-                        raise Exception("Method is None, that is unexpected")
+                        raise ValueError("Header block found after a data block that had no header")
                     method = None
                 state = _new_state
                 continue
