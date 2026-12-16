@@ -101,7 +101,7 @@ class Parser:
                     if method:
                         methods.append(method)
                     else:
-                        raise Exception("Method is None, that is unexpected")
+                        raise ValueError("Header block found after a data block that had no header")
                     method = None
                 state = _new_state
                 continue
