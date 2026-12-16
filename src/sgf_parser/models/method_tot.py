@@ -87,7 +87,7 @@ class MethodTOT(Method):
 
     method_type: Literal[MethodType.TOT] = MethodType.TOT
     method_data_type: type[MethodTOTData] = MethodTOTData
-    method_data: list[MethodTOTData] = []
+    method_data: list[MethodTOTData] = Field(default_factory=list)
 
     @computed_field
     def depth_in_rock(self) -> Decimal | None:

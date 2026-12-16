@@ -38,4 +38,4 @@ class MethodDT(Method):
     method_data_type: type[MethodDTData] = MethodDTData
     depth: Decimal | None = Field(None, alias="IC", description="Depth (m)")
 
-    method_data: list[MethodDTData] = []
+    method_data: list[MethodDTData] = Field(default_factory=list)

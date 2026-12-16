@@ -53,7 +53,7 @@ class MethodSRS(Method):
     method_type: Literal[MethodType.SRS] = MethodType.SRS
     method_data_type: type[MethodSRSData] = MethodSRSData
 
-    method_data: list[MethodSRSData] = []
+    method_data: list[MethodSRSData] = Field(default_factory=list)
 
     sounding_class: SoundingClass = SoundingClass.JBTOT
 

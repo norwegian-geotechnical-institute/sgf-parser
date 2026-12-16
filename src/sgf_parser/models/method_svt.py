@@ -37,7 +37,7 @@ class MethodSVT(Method):
     method_type: Literal[MethodType.SVT] = MethodType.SVT
     method_data_type: type[MethodSVTData] = MethodSVTData
 
-    method_data: list[MethodSVTData] = []
+    method_data: list[MethodSVTData] = Field(default_factory=list)
 
     vane_height: Decimal | None = Field(None, description="Height of the vane used (mm).")
     serial_number: str | None = Field(None, alias="HN", description="Serial number of the vane used.")

@@ -56,7 +56,7 @@ class MethodCPT(Method):
     method_type: Literal[MethodType.CPT] = MethodType.CPT
     method_data_type: type[MethodCPTData] = MethodCPTData
 
-    method_data: list[MethodCPTData] = []
+    method_data: list[MethodCPTData] = Field(default_factory=list)
 
     application_class_depth: ApplicationClass = ApplicationClass.UNKNOWN
     application_class_resistance: ApplicationClass = ApplicationClass.UNKNOWN

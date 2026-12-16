@@ -32,4 +32,4 @@ class MethodSLB(Method):
     method_type: Literal[MethodType.SLB] = MethodType.SLB
     method_data_type: type[MethodSLBData] = MethodSLBData
 
-    method_data: list[MethodSLBData] = []
+    method_data: list[MethodSLBData] = Field(default_factory=list)

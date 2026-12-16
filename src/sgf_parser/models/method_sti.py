@@ -30,4 +30,4 @@ class MethodSTI(Method):
     method_type: Literal[MethodType.STI] = MethodType.STI
     method_data_type: type[MethodSTIData] = MethodSTIData
 
-    method_data: list[MethodSTIData] = []
+    method_data: list[MethodSTIData] = Field(default_factory=list)

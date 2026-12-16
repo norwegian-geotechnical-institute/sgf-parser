@@ -62,7 +62,7 @@ class MethodDP(Method):
     cushion_type: str | None = Field(None, alias="DynTyp", description="Type of impact cushion used.")
     use_damper: bool | None = Field(None, alias="Gummi", description="Use of damper.")
 
-    method_data: list[MethodDPData] = []
+    method_data: list[MethodDPData] = Field(default_factory=list)
 
     @model_validator(mode="before")
     @classmethod

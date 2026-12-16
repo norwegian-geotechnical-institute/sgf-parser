@@ -35,4 +35,4 @@ class MethodTR(Method):
     method_type: Literal[MethodType.TR] = MethodType.TR
     method_data_type: type[MethodTRData] = MethodTRData
 
-    method_data: list[MethodTRData] = []
+    method_data: list[MethodTRData] = Field(default_factory=list)
