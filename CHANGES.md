@@ -7,6 +7,7 @@ _2026-12-15_
 - Skip fields with whitespace-only values, like empty values.
 - Invalid field values now raise `ValueError` (was pydantic `ValidationError`, which is a `ValueError` subclass) 
   with the field, value and line number.
+- Handle malformed files with data coming before a header. Did crash before, now raises an error.
 
 Version 0.0.15
 

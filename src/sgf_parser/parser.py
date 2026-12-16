@@ -91,8 +91,9 @@ class Parser:
                 elif _new_state == ParseState.DATA and _old_state == ParseState.DATA:
                     # Starting a new data block, while handling data. No new header,
                     # so use the previous method to create a new method of the same type
-                    if method:
-                        methods.append(method)
+                    if not method:
+                        raise ValueError("Data block found without a preceding header")
+                    methods.append(method)
                     method = copy.copy(method)
                     method.method_data = []
                 elif _new_state in (ParseState.HEADER, ParseState.METHOD) and _old_state == ParseState.DATA:
