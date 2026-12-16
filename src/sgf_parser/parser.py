@@ -1,6 +1,6 @@
 import copy
 import re
-from typing import Any, TextIO
+from typing import Any, ClassVar, TextIO
 
 from pydantic import ValidationError
 
@@ -22,7 +22,7 @@ class Parser:
     A class to parse an SGF file
     """
 
-    method_code_class_mapping = {
+    method_code_class_mapping: ClassVar[dict[str, type[Method]]] = {
         "2": models.MethodWST,
         "07": models.MethodCPT,
         "10": models.MethodSLB,
