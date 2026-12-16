@@ -67,7 +67,6 @@ class TestTotKCodes:
 ),
         ],
     )
-    # fmt: on
     def test_hammering(self, rows, expected_hammering):
         """
         K - An ON code overrides measurements until an OFF code.
@@ -120,7 +119,6 @@ class TestTotKCodes:
 ),
         ],
     )
-    # fmt: on
     def test_flushing(self, rows, expected_flushing):
         """
         K - An K code ON overrides measurements until an OFF code.
@@ -174,7 +172,6 @@ class TestTotKCodes:
 ),
         ],
     )
-    # fmt: on
     def test_rotation(self, rows, expected_rotation):
         """
         K - An ON code overrides measurements until an OFF code.

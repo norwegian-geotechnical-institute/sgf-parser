@@ -1,9 +1,9 @@
 from decimal import Decimal
-from typing import Literal, Any
+from typing import Any, Literal
 
-from pydantic import Field, model_validator, AliasChoices
+from pydantic import AliasChoices, Field, model_validator
 
-from sgf_parser.models import MethodData, Method, MethodType
+from sgf_parser.models import Method, MethodData, MethodType
 from sgf_parser.models.types import Operation
 
 
@@ -43,12 +43,11 @@ class MethodWST(Method):
     @model_validator(mode="before")
     @classmethod
     def set_operation(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            if "HM" in data and data["HM"] is not None:
-                data["operation"] = {
-                    "101": Operation.MANUAL,
-                    "2": Operation.MECHANICAL,
-                    "102": Operation.MECHANICAL,
-                }[data["HM"]]
+        if isinstance(data, dict) and "HM" in data and data["HM"] is not None:
+            data["operation"] = {
+                "101": Operation.MANUAL,
+                "2": Operation.MECHANICAL,
+                "102": Operation.MECHANICAL,
+            }[data["HM"]]
 
         return data

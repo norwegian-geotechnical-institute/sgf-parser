@@ -1,9 +1,10 @@
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import Field, AliasChoices
+from pydantic import AliasChoices, Field
 
-from sgf_parser.models import MethodType, MethodData, Method
+from sgf_parser.models.method import Method, MethodData
+from sgf_parser.models.method_type import MethodType
 from sgf_parser.models.types import ApplicationClass
 
 
@@ -103,7 +104,7 @@ class MethodCPT(Method):
         """
         Return the max value for specified method data row field
         """
-        return max([getattr(row, field) if getattr(row, field) else Decimal("0") for row in self.method_data])
+        return max([getattr(row, field) if getattr(row, field) else Decimal(0) for row in self.method_data])
 
     def _get_depth_delta(self) -> Decimal | None:
         """
@@ -178,15 +179,15 @@ class MethodCPT(Method):
         qc_max_data_value = self._get_data_field_max_value(field="qc")  # MPa
         # convert to kPa
         # qc_max_data_value = (qc_max_data_value * unit.MPa).to(unit.kPa).magnitude
-        qc_max_data_value = qc_max_data_value * Decimal("1000")
+        qc_max_data_value = qc_max_data_value * Decimal(1000)
 
         NA_class = self._get_zero_value_class(
             field="zero_value_resistance",
             pressure_class_map=[
-                (max(Decimal("35"), qc_max_data_value * Decimal("0.05")) / Decimal("1000"), ApplicationClass.ONE),
-                (max(Decimal("100"), qc_max_data_value * Decimal("0.05")) / Decimal("1000"), ApplicationClass.TWO),
-                (max(Decimal("200"), qc_max_data_value * Decimal("0.05")) / Decimal("1000"), ApplicationClass.THREE),
-                (max(Decimal("500"), qc_max_data_value * Decimal("0.05")) / Decimal("1000"), ApplicationClass.FOUR),
+                (max(Decimal(35), qc_max_data_value * Decimal("0.05")) / Decimal(1000), ApplicationClass.ONE),
+                (max(Decimal(100), qc_max_data_value * Decimal("0.05")) / Decimal(1000), ApplicationClass.TWO),
+                (max(Decimal(200), qc_max_data_value * Decimal("0.05")) / Decimal(1000), ApplicationClass.THREE),
+                (max(Decimal(500), qc_max_data_value * Decimal("0.05")) / Decimal(1000), ApplicationClass.FOUR),
             ],
         )
 
@@ -194,10 +195,10 @@ class MethodCPT(Method):
         NB_class = self._get_zero_value_class(
             field="zero_value_friction",
             pressure_class_map=[
-                (max(Decimal("5"), fs_max_data_value * Decimal("0.1")), ApplicationClass.ONE),
-                (max(Decimal("15"), fs_max_data_value * Decimal("0.15")), ApplicationClass.TWO),
-                (max(Decimal("25"), fs_max_data_value * Decimal("0.15")), ApplicationClass.THREE),
-                (max(Decimal("50"), fs_max_data_value * Decimal("0.2")), ApplicationClass.FOUR),
+                (max(Decimal(5), fs_max_data_value * Decimal("0.1")), ApplicationClass.ONE),
+                (max(Decimal(15), fs_max_data_value * Decimal("0.15")), ApplicationClass.TWO),
+                (max(Decimal(25), fs_max_data_value * Decimal("0.15")), ApplicationClass.THREE),
+                (max(Decimal(50), fs_max_data_value * Decimal("0.2")), ApplicationClass.FOUR),
             ],
         )
 
@@ -205,9 +206,9 @@ class MethodCPT(Method):
         NC_class = self._get_zero_value_class(
             field="zero_value_pressure",
             pressure_class_map=[
-                (max(Decimal("10"), u2_max_data_value * Decimal("0.02")), ApplicationClass.ONE),
-                (max(Decimal("25"), u2_max_data_value * Decimal("0.03")), ApplicationClass.TWO),
-                (max(Decimal("50"), u2_max_data_value * Decimal("0.05")), ApplicationClass.THREE),
+                (max(Decimal(10), u2_max_data_value * Decimal("0.02")), ApplicationClass.ONE),
+                (max(Decimal(25), u2_max_data_value * Decimal("0.03")), ApplicationClass.TWO),
+                (max(Decimal(50), u2_max_data_value * Decimal("0.05")), ApplicationClass.THREE),
             ],
         )
 

@@ -1,9 +1,10 @@
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import Field, AliasChoices
+from pydantic import AliasChoices, Field
 
-from sgf_parser.models import MethodType, MethodData, Method
+from sgf_parser.models.method import Method, MethodData
+from sgf_parser.models.method_type import MethodType
 
 
 class MethodSLBData(MethodData):

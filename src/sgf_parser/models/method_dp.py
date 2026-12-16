@@ -1,9 +1,10 @@
 from decimal import Decimal
-from typing import Literal, Any
+from typing import Any, Literal
 
-from pydantic import Field, model_validator, AliasChoices
+from pydantic import AliasChoices, Field, model_validator
 
-from sgf_parser.models import MethodData, Method, MethodType
+from sgf_parser.models.method import Method, MethodData
+from sgf_parser.models.method_type import MethodType
 from sgf_parser.models.types import DPType
 
 
@@ -53,7 +54,7 @@ class MethodDP(Method):
 
     dynamic_probing_type: DPType
 
-    predrilling_depth: Decimal = Field(Decimal("0"), alias="HO")
+    predrilling_depth: Decimal = Field(Decimal(0), alias="HO")
 
     cone_type: str | None = Field(
         None, validation_alias=AliasChoices("KonTyp", "HN", "HC"), description="Type of cone used."
@@ -66,16 +67,15 @@ class MethodDP(Method):
     @model_validator(mode="before")
     @classmethod
     def set_operation(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            if "HM" in data and data["HM"] is not None:
-                data["dynamic_probing_type"] = {
-                    "8": DPType.DPSHA,
-                    "108A": DPType.DPSHA,
-                    "108B": DPType.DPL,
-                    "108C": DPType.DPM,
-                    "108D": DPType.DPH,
-                    "9": DPType.DPSHB,
-                    "108E": DPType.DPSHB,
-                }[data["HM"]]
+        if isinstance(data, dict) and "HM" in data and data["HM"] is not None:
+            data["dynamic_probing_type"] = {
+                "8": DPType.DPSHA,
+                "108A": DPType.DPSHA,
+                "108B": DPType.DPL,
+                "108C": DPType.DPM,
+                "108D": DPType.DPH,
+                "9": DPType.DPSHB,
+                "108E": DPType.DPSHB,
+            }[data["HM"]]
 
         return data

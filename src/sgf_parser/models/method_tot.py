@@ -1,10 +1,11 @@
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import Field, computed_field, AliasChoices
+from pydantic import AliasChoices, Field, computed_field
 
-from sgf_parser.models import MethodType, Method, MethodData, StopCode
-from sgf_parser.models.types import CommentCode
+from sgf_parser.models.method import Method, MethodData
+from sgf_parser.models.method_type import MethodType
+from sgf_parser.models.types import CommentCode, StopCode
 
 
 class MethodTOTData(MethodData):

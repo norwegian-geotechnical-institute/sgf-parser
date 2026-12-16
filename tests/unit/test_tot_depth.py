@@ -2,8 +2,7 @@ from io import StringIO
 
 import pytest
 
-from sgf_parser import models, Parser
-
+from sgf_parser import Parser, models
 
 point_z = 40.5
 

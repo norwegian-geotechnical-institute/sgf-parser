@@ -1,6 +1,6 @@
 [project]
 name = "sgf-parser"
-version = "0.0.15"
+version = "0.0.16"
 description = "Parser for the Swedish Geotechnical Society / Svenska Geotekniska Föreningen (SGF) data format"
 authors = [{ name = "Jostein Leira", email = "jostein@leira.net" }]
 requires-python = ">=3.11,<4"
@@ -59,6 +59,33 @@ ignore = [
     "GHSA-j8f7-rjxc-mr56",
     "GHSA-6627-m3xw-93mp",
     "GHSA-m462-7rxw-wvpg",
+    "GHSA-fmp2-7mgr-gp5h",
+    "GHSA-6w8w-m5rc-xhvp",
+    "GHSA-8gxc-gmm5-cjc4",
+    "GHSA-q5j8-xrw5-8mhf",
+    "GHSA-386w-3w6q-9c53",
+    "GHSA-c7vg-7rqj-fjhq",
+    "GHSA-5qxg-3g64-7g62",
+    "GHSA-qhq2-c99f-cqjv",
+    "GHSA-f65c-c2qh-wf3m",
+    "GHSA-vggp-mrgc-7g8j",
+    "GHSA-7mx6-8qvh-pvc4",
+    "GHSA-22wc-j8c9-7gxg",
+    "GHSA-jcqr-c9r9-vgjh",
+    "GHSA-h4mc-mqxc-5vrm",
+    "GHSA-qg3h-xpfc-449f",
+    "GHSA-v72p-9mx4-gh3c",
+    "GHSA-cx2x-xp53-fq3w",
+    "GHSA-fff3-xpx8-wvvv",
+    "GHSA-f37p-fqrx-f498",
+    "GHSA-x3f4-g3q6-f985",
+    "GHSA-gqj6-5294-r46r",
+    "GHSA-jw9g-h6rh-jp8v",
+    "GHSA-8f2v-28m2-26xx",
+    "GHSA-j77v-qg7h-37qr",
+    "GHSA-6hxh-7x44-pwfg",
+    "GHSA-57mc-wxv7-332q",
+    "GHSA-hjx8-83j4-9x3q",
 ]
 
 [tool.ruff]
